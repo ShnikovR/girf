@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para Você ❤️</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <!-- Céu noturno: estrelas, névoa, partículas, raios -->
+  <canvas id="bg-canvas"></canvas>
+  <div class="mist-layer" id="mist-layer"></div>
+  <div class="light-rays" aria-hidden="true"></div>
+  <div class="corner-rose corner-rose-tl" aria-hidden="true">🥀</div>
+  <div class="corner-rose corner-rose-br" aria-hidden="true">🥀</div>
+
+  <!-- Cursor: corações + pétalas -->
+  <div id="cursor-fx"></div>
+
+  <!-- Botão de música flutuante -->
+  <button id="music-btn" class="music-btn" aria-label="Tocar música">
+    <span class="music-icon">🎵</span>
+    <span class="music-label">Música</span>
+  </button>
+  <audio id="bg-music" loop preload="none">
+    <source src="music/musica.mp3" type="audio/mpeg">
+  </audio>
+
+  <!-- ========== HERO ========== -->
+  <section id="hero" class="hero">
+    <div class="hero-content">
+      <div class="hero-heart">❤️</div>
+      <h1 class="hero-title">Para a pessoa mais importante da minha vida.</h1>
+      <p class="hero-subtitle">Este pequeno site foi feito especialmente para você.</p>
+      <button id="start-btn" class="btn-primary">Começar</button>
+    </div>
+    <div class="scroll-indicator">
+      <span></span>
+    </div>
+  </section>
+
+  <!-- ========== CARTA (Typewriter) ========== -->
+  <section id="carta" class="section carta-section">
+    <div class="container">
+      <div class="paper-card" id="letter-card">
+        <div class="paper-texture"></div>
+        <div class="paper-lines"></div>
+        <div class="letter-content">
+          <p id="typewriter" class="typewriter-text"></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== TIMELINE ========== -->
+  <section id="timeline" class="section timeline-section">
+    <div class="container">
+      <h2 class="section-title">Nossa História</h2>
+      <div class="timeline">
+        <div class="timeline-item reveal" data-delay="0">
+          <div class="timeline-icon">✨</div>
+          <div class="timeline-card glass float-card">
+            <h3>Quando nossas histórias se cruzaram</h3>
+            <p>O dia em que tudo começou a fazer sentido.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal" data-delay="100">
+          <div class="timeline-icon">❤️</div>
+          <div class="timeline-card glass float-card">
+            <h3>Os momentos que mais marcaram nossa relação</h3>
+            <p>Cada instante que se tornou inesquecível.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal" data-delay="200">
+          <div class="timeline-icon">😂</div>
+          <div class="timeline-card glass float-card">
+            <h3>Todas as risadas que tivemos</h3>
+            <p>O som da nossa felicidade juntos.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal" data-delay="300">
+          <div class="timeline-icon">🤍</div>
+          <div class="timeline-card glass float-card">
+            <h3>Os desafios que enfrentamos</h3>
+            <p>E que só fortaleceram o que sentimos.</p>
+          </div>
+        </div>
+        <div class="timeline-item reveal" data-delay="400">
+          <div class="timeline-icon">🌹</div>
+          <div class="timeline-card glass float-card">
+            <h3>E todos os momentos que ainda quero viver ao seu lado</h3>
+            <p>O futuro que desejo construir com você.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== NOVA: AS COISAS QUE MAIS AMO ========== -->
+  <section id="qualities" class="section qualities-section">
+    <div class="container">
+      <h2 class="section-title">As coisas que mais amo em você ❤️</h2>
+      <p class="section-lead">Clique em cada uma para revelar uma memória especial</p>
+      <div class="qualities-grid">
+        <button type="button" class="quality-card glass float-card reveal" data-quality="sorriso" data-title="Seu sorriso" data-img="images/qualities/sorriso.jpeg" data-text="Esse sorriso sempre consegue iluminar até os meus dias mais difíceis.">
+          <span class="quality-emoji">😊</span>
+          <span class="quality-label">Seu sorriso</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="olhar" data-title="Seu olhar" data-img="images/qualities/olhar.jpeg" data-text="É impossível olhar para você e não lembrar do quanto sou apaixonado.">
+          <span class="quality-emoji">👀</span>
+          <span class="quality-label">Seu olhar</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="risada" data-title="Sua risada" data-img="images/qualities/risada.jpeg" data-text="Sua risada é a trilha sonora favorita da minha vida.">
+          <span class="quality-emoji">😂</span>
+          <span class="quality-label">Sua risada</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="carinho" data-title="Seu carinho" data-img="images/qualities/carinho.jpeg" data-text="Cada gesto seu me lembra o quanto sou sortudo de te ter.">
+          <span class="quality-emoji">🤍</span>
+          <span class="quality-label">Seu carinho</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="jeito" data-title="Seu jeito" data-img="images/qualities/jeito.jpeg" data-text="Seu jeito único de ser torna cada dia mais especial.">
+          <span class="quality-emoji">🥹</span>
+          <span class="quality-label">Seu jeito</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="abraco" data-title="Seu abraço" data-img="images/qualities/abraco.jpeg" data-text="É onde eu encontro paz.">
+          <span class="quality-emoji">💞</span>
+          <span class="quality-label">Seu abraço</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="beleza" data-title="Sua beleza" data-img="images/qualities/beleza.jpeg" data-text="Sua beleza vai muito além do que os olhos podem ver.">
+          <span class="quality-emoji">✨</span>
+          <span class="quality-label">Sua beleza</span>
+        </button>
+        <button type="button" class="quality-card glass float-card reveal" data-quality="coracao" data-title="Seu coração" data-img="images/qualities/coracao.jpeg" data-text="O lugar mais seguro e mais belo que já conheci.">
+          <span class="quality-emoji">🌹</span>
+          <span class="quality-label">Seu coração</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Modal de qualidades -->
+  <div id="quality-modal" class="modal" aria-hidden="true" role="dialog" aria-modal="true">
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-box glass">
+      <button type="button" class="modal-close" id="modal-close" aria-label="Fechar">&times;</button>
+      <div class="modal-img-wrap">
+        <img id="modal-img" src="" alt="">
+      </div>
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-text" class="modal-text"></p>
+    </div>
+  </div>
+
+  <!-- ========== GALERIA ========== -->
+  <section id="galeria" class="section gallery-section">
+    <div class="container">
+      <h2 class="section-title">Nossos Momentos</h2>
+      <div class="carousel-wrapper polaroid-frame">
+        <div class="carousel" id="carousel">
+          <div class="carousel-slide active"><img src="images/foto1.jpeg" alt="Momento 1" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto2.jpeg" alt="Momento 2" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto3.jpeg" alt="Momento 3" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto4.jpeg" alt="Momento 4" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto5.jpeg" alt="Momento 5" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto6.jpeg" alt="Momento 6" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto7.jpeg" alt="Momento 7" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto8.jpeg" alt="Momento 8" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto9.jpeg" alt="Momento 9" onerror="this.parentElement.classList.add('placeholder')"></div>
+          <div class="carousel-slide"><img src="images/foto10.jpeg" alt="Momento 10" onerror="this.parentElement.classList.add('placeholder')"></div>
+        </div>
+        <button class="carousel-btn prev" id="prev-btn" aria-label="Anterior">‹</button>
+        <button class="carousel-btn next" id="next-btn" aria-label="Próximo">›</button>
+        <div class="carousel-dots" id="carousel-dots"></div>
+      </div>
+      <p class="gallery-hint">Coloque suas fotos em <code>/images/foto1.jpeg</code> até <code>foto10.jpeg</code></p>
+    </div>
+  </section>
+
+  <!-- ========== MOTIVOS ========== -->
+  <section id="motivos" class="section motivos-section">
+    <div class="container">
+      <h2 class="section-title">Alguns dos infinitos motivos pelos quais eu te amo</h2>
+      <div class="motivos-grid">
+        <div class="motivo-card glass float-card reveal">❤️ Seu sorriso.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Seu abraço.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Seu jeito de cuidar de mim.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Seu carinho.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Seu coração.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Sua companhia.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Porque você torna minha vida melhor.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Seu jeito único de ser.</div>
+        <div class="motivo-card glass float-card reveal">❤️ Cada momento ao seu lado.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== CONTADOR ========== -->
+  <section id="contador" class="section contador-section">
+    <div class="container">
+      <h2 class="section-title">Estamos escrevendo nossa história há</h2>
+      <div class="counter-grid">
+        <div class="counter-item glass float-card">
+          <span class="counter-value" id="days">0</span>
+          <span class="counter-label">Dias</span>
+        </div>
+        <div class="counter-item glass float-card">
+          <span class="counter-value" id="hours">0</span>
+          <span class="counter-label">Horas</span>
+        </div>
+        <div class="counter-item glass float-card">
+          <span class="counter-value" id="minutes">0</span>
+          <span class="counter-label">Minutos</span>
+        </div>
+      </div>
+      <p class="counter-note">Altere a data de início em <code>script.js</code> (variável <code>startDate</code>)</p>
+    </div>
+  </section>
+
+  <!-- ========== MENSAGEM FINAL (Envelope) ========== -->
+  <section id="mensagem" class="section mensagem-section">
+    <div class="container">
+      <h2 class="section-title">Uma mensagem especial</h2>
+      <div class="envelope-wrapper">
+        <div class="envelope" id="envelope">
+          <div class="envelope-flap"></div>
+          <div class="envelope-body">
+            <div class="envelope-heart">❤️</div>
+          </div>
+          <div class="letter-inside" id="letter-inside">
+            <p>
+              Se eu pudesse voltar no tempo, apagaria qualquer momento que machucou nós dois.<br><br>
+              Como isso não é possível, prometo fazer do nosso amanhã algo muito melhor.<br><br>
+              Você é a pessoa que eu escolho amar todos os dias.<br><br>
+              Obrigado por existir.<br><br>
+              Eu te amo infinitamente.<br><br>
+              <span class="signature">Com amor,<br>Filipe ❤️</span>
+            </p>
+          </div>
+        </div>
+        <p class="envelope-hint" id="envelope-hint">Clique no envelope para abrir</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ÚLTIMA TELA ========== -->
+  <section id="final" class="section final-section">
+    <div class="container final-content">
+      <div class="final-heart">❤️</div>
+      <h2 class="final-title">Espero continuar escrevendo essa história ao seu lado.</h2>
+      <p class="final-love">Eu te amo.</p>
+      <button id="back-btn" class="btn-primary">Voltar ao início</button>
+    </div>
+  </section>
+
+  <div id="floating-hearts"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>
